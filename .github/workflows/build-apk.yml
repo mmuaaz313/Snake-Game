@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -32,14 +32,14 @@ jobs:
 
       - name: Create Cordova project & copy game
         run: |
-          mkdir build-app
+          mkdir -p build-app
           cd build-app
           cordova create snake com.example.snakegame "Snake Game"
           rm -rf snake/www/*
-          cp -r ../www/* snake/www/
+          cp -r ../www/. snake/www/
           cd snake
           cordova platform add android
-          cordova build android
+          cordova build android --debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
